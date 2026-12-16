@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rachamalla Varshitha | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{
+ --bg:#080d19;--card:#111b30;--purple:#8b7cff;
+ --white:#fff;--muted:#aab4c9;--border:#26334d;
+}
+body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--white)}
+a{text-decoration:none;color:inherit}
+section{padding:90px 9%;scroll-margin-top:75px}
+.heading{text-align:center;font-size:34px;margin-bottom:45px}
+.heading span{color:var(--purple)}
+.navbar{
+ position:fixed;top:0;width:100%;z-index:100;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:17px 8%;background:#080d19ee;
+ border-bottom:1px solid var(--border)
+}
+.logo{font-size:27px;font-weight:800;color:var(--purple)}
+.nav-links{display:flex;list-style:none;gap:22px}
+.nav-links a{font-size:13px;color:#ddd;transition:.3s}
+.nav-links a:hover{color:var(--purple)}
+.menu{display:none;background:none;border:0;color:white;font-size:26px}
+.hero{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:space-between;gap:50px;padding-top:120px;
+ background:radial-gradient(circle at 75% 40%,#4a367a35,transparent 40%)
+}
+.hero-text{max-width:620px}
+.hero-text h4{color:var(--purple);font-size:19px}
+.hero-text h1{font-size:clamp(38px,6vw,65px);line-height:1.2;margin:15px 0}
+.hero-text p{color:var(--muted);margin:22px 0;line-height:1.9}
+.hero-image{
+ width:310px;height:310px;object-fit:cover;border-radius:50%;
+ border:5px solid var(--purple);
+ box-shadow:0 0 35px #8b7cff55
+}
+.btn{
+ display:inline-block;padding:11px 25px;border-radius:30px;
+ background:var(--purple);color:white;font-size:14px;
+ font-weight:600;transition:.3s;margin:5px
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 5px 20px #8b7cff55}
+.outline{background:transparent;border:1px solid var(--purple)}
+.card{
+ background:var(--card);border:1px solid var(--border);
+ padding:25px;border-radius:15px;transition:.3s
+}
+.card:hover{transform:translateY(-6px);border-color:var(--purple)}
+.card h3{color:var(--purple);margin-bottom:12px;font-size:19px}
+.card p{color:var(--muted);font-size:14px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.about-text{max-width:900px;margin:auto;text-align:center;color:var(--muted);line-height:2}
+.subheading{text-align:center;color:var(--purple);margin:40px 0 20px}
+.profile-card{text-align:center}
+.profile-card .icon{font-size:30px;margin-bottom:12px}
+.profile-card a,.project-card a,.cert-card a{color:var(--purple);font-size:13px;font-weight:600}
+.profile-card p{margin:10px 0}
+.education-card{margin:18px auto;max-width:850px;border-left:4px solid var(--purple)}
+.education-card h3{color:white}
+.education-card p{margin-top:5px}
+.skills-title{color:var(--purple);margin-bottom:20px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:10px}
+.skill-tags span{
+ background:#202b45;padding:8px 14px;border-radius:20px;
+ font-size:13px;color:#ddd;border:1px solid #35415d
+}
+.project-card{display:flex;flex-direction:column;gap:12px}
+.project-card .links{margin-top:auto;padding-top:12px;display:flex;gap:18px}
+.project-card p b{color:#fff}
+.resume-box{text-align:center;max-width:750px;margin:auto}
+.resume-box iframe{width:100%;height:480px;border:0;margin:25px 0;background:white}
+.activity-card{text-align:center}
+.activity-card .emoji{font-size:38px;margin-bottom:12px}
+.cert-card{text-align:center}
+.cert-card .emoji{font-size:38px;margin-bottom:10px}
+.cert-card a{display:inline-block;margin-top:15px}
+.contact-form{max-width:650px;margin:auto}
+.contact-form input,.contact-form textarea{
+ width:100%;padding:15px;margin-bottom:15px;
+ background:var(--card);border:1px solid var(--border);
+ border-radius:9px;color:white;font-family:inherit
+}
+.contact-form textarea{height:140px;resize:vertical}
+footer{padding:50px 9%;background:#050914;text-align:center}
+footer .logo{margin-bottom:15px}
+footer p{color:var(--muted);font-size:13px;margin:12px 0}
+.footer-links{display:flex;justify-content:center;gap:22px;margin:20px}
+.footer-links a{color:var(--purple);font-size:13px}
+.top{
+ position:fixed;bottom:20px;right:20px;display:none;
+ background:var(--purple);padding:12px 16px;
+ border-radius:50%;border:0;color:white;cursor:pointer
+}
+@media(max-width:900px){
+ .nav-links{gap:10px}
+ .nav-links a{font-size:11px}
+ .hero-image{width:240px;height:240px}
+}
+@media(max-width:700px){
+ .menu{display:block}
+ .nav-links{
+  display:none;position:absolute;top:65px;left:0;width:100%;
+  flex-direction:column;background:#101a2d;padding:25px;
+  text-align:center
+ }
+ .nav-links.active{display:flex}
+ .hero{flex-direction:column-reverse;text-align:center;justify-content:center}
+ .hero-image{width:220px;height:220px}
+ section{padding:75px 6%}
+ .heading{font-size:28px}
+ .resume-box iframe{height:350px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+ <a href="#home" class="logo">RV</a>
+ <button class="menu" onclick="toggleMenu()">☰</button>
+ <ul class="nav-links" id="navLinks">
+  <li><a href="#home">Home</a></li>
+  <li><a href="#about">About</a></li>
+  <li><a href="#education">Education</a></li>
+  <li><a href="#skills">Skills</a></li>
+  <li><a href="#projects">Projects</a></li>
+  <li><a href="#resume">Resume</a></li>
+  <li><a href="#activities">Others ▾</a></li>
+  <li><a href="#certifications">Certifications</a></li>
+  <li><a href="#contact">Contact</a></li>
+ </ul>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+ <div class="hero-text">
+  <h4>Hello, I'm</h4>
+  <h1>Rachamalla Varshitha</h1>
+  <p>
+   A passionate Computer Science and Engineering student with a strong interest in software development and problem-solving. Skilled in Java, C, SQL, HTML, CSS, JavaScript, and MySQL. Interested in building user-friendly web applications, exploring new technologies, and developing practical solutions to real-world problems.
+  </p>
+  <a href="#projects" class="btn">See Projects</a>
+  <a href="#contact" class="btn outline">Contact Me</a>
+ </div>
+ <img class="hero-image"
+ src="C:\Users\racha\OneDrive\Documents\Snapchat-1718919331.jpg"
+ alt="Rachamalla Varshitha">
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+ <h2 class="heading">About <span>Me</span></h2>
+ <div class="about-text">
+  Hey, I’m Rachamalla Varshitha — a passionate CSE undergrad
+  who loves building tech that makes a difference. I’m certified
+  in SAP Back-End Development - ABAP Cloud , with an interest in Software development and database management.
+  Skilled in Java, C, and web tech, I’m all about turning ideas
+  into real, scalable solutions.
+ </div>
+
+ <h3 class="subheading">Competitive Programming</h3>
+ <div class="grid">
+  <div class="card profile-card">
+   <div class="icon">🟠</div>
+   <h3>LeetCode</h3>
+   <a href="https://leetcode.com/u/varshithareddy6/" target="_blank">varshithareddy6</a>
+   <p>100+ Problems solved</p>
+  </div>
+  <div class="card profile-card">
+   <div class="icon">🍴</div>
+   <h3>CodeChef</h3>
+   <a href="https://www.codechef.com/users/cse_234g1a05h4" target="_blank">cse_234g1a05h4</a>
+   <p>150+ Problems solved</p>
+  </div>
+  <div class="card profile-card">
+   <div class="icon">🟢</div>
+   <h3>HackerRank</h3>
+   <a href="https://www.hackerrank.com/profile/234g1a05h4_" target="_blank">234g1a05h4</a>
+   <p>100+ Problems solved</p>
+  </div>
+ </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+ <h2 class="heading">My <span>Education</span></h2>
+
+ <div class="card education-card">
+  <h3>Srinivasa Ramanujan Institute Of Technology</h3>
+  <p>Bachelor of Technology (BTech) | Computer Science & Engineering (CSE)</p>
+  <p>sep 2023 - Present | GPA: 8.75</p>
+ </div>
+
+ <div class="card education-card">
+  <h3>Sri Gayathri Junior College</h3>
+  <p>Intermediate | Maths, Physics, and Chemistry (MPC)</p>
+  <p>Mar 2021 - Jun 2023 | Percentage: 95.8%</p>
+ </div>
+
+ <div class="card education-card">
+  <h3>Sri Venkateswara English Medium High School</h3>
+  <p>SSC | Andhra Pradesh Board of Secondary Education (SSC)</p>
+  <p>Feb 2020 - Mar 2021 | Percentage: 99%</p>
+ </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+ <h2 class="heading">My <span>Skills</span></h2>
+ <div class="grid">
+
+  <div class="card">
+   <h3 class="skills-title">💻 Tech Skills</h3>
+   <div class="skill-tags">
+    <span>Java</span><span>HTML</span><span>CSS</span>
+    <span>C</span><span>SQL</span>
+    <span>Git & GitHub</span><span>Python</span>
+    <span>JavaScript</span><span>React</span>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 class="skills-title">🛠️ Tools</h3>
+   <div class="skill-tags">
+    <span>VS Code</span><span>Postman</span>
+    <span>PyCharm</span><span>Android Studio</span>
+    <span>IDLE (Python)</span><span>SAP ABAP Cloud</span>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 class="skills-title">🧠 Soft Skills</h3>
+   <div class="skill-tags">
+    <span>🤝 Teamwork</span><span>🗣️ Communication</span>
+    <span>💡 Problem Solving</span>
+    <span>⏱️ Time Management</span>
+    <span>🎯 Adaptability</span>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+ <h2 class="heading">My <span>Projects</span></h2>
+ <div class="grid">
+
+  <div class="card project-card">
+   <h3>Banking Management System</h3>
+   <p>
+    Developed a Java-based Banking Management System using Servlets, JSP, JDBC, and MySQL to manage customer accounts and banking operations with database integration.
+   </p>
+   <div class="links">
+    <a href="https://github.com/Varshitha-hub66/BankingManagementSystem" target="_blank">View on GitHub →</a>
+   </div>
+  </div>
+
+  <div class="card project-card">
+   <h3>Online Job Recruitment System (Job Portal)</h3>
+   <p>
+    Developed a web-based Job Recruitment System that connects job seekers and recruiters, allowing users to explore job opportunities, manage job postings, and streamline the recruitment process.
+   </p>
+   <div class="links">
+    <a href="https://github.com/Varshitha-hub66/Job_portal" target="_blank">View on GitHub →</a>
+   </div>
+  </div>
+
+  <!--<div class="card project-card">
+   <h3>RoomieRadar – Django Roommate Matcher</h3>
+   <p>
+    Created a full-stack Django application that matches users
+    with compatible roommates using preference-based scoring
+    and authentication.
+   </p>
+   <div class="links">
+    <a href="https://github.com/nivedithakummetha63/DjangoProject" target="_blank">GitHub →</a>
+    <a href="https://roomie-radar-8q2e.onrender.com/" target="_blank">Live Demo →</a>
+   </div>
+  </div>-->
+
+  <div class="card project-card">
+   <h3>Personal Portfolio Website</h3>
+   <p>
+    Designed and developed a responsive portfolio website
+    showcasing projects, skills, and certifications with a modern UI.
+   </p>
+   <div class="links">
+    <a href="https://github.com/Varshitha-hub66/Personal-Portfolio-Website-" target="_blank">GitHub →</a>
+    <!--<a href="https://kummethaniveditha-portfolio.onrender.com/" target="_blank">Live Demo →</a>-->
+   </div>
+  </div>
+
+ <!--<div class="card project-card">
+   <h3>WIFI Password Checker</h3>
+   <p>
+    Built a Python tool to evaluate WiFi password strength
+    and detect common security weaknesses.
+   </p>
+   <div class="links">
+    <a href="https://github.com/nivedithakummetha63/python-projects/tree/main/WIFI%20PASSWORD%20CHECKER" target="_blank">View on GitHub →</a>
+   </div>
+  </div>
+
+ </div>-->
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+ <h2 class="heading">My <span>Resume</span></h2>
+ <div class="resume-box">
+  <h3>Rachamalla Varshitha - Resume</h3>
+  <iframe
+   src="D:\image.png"
+   title="Resume Preview"></iframe>
+  <br>
+  <a class="btn"
+   href="https://drive.google.com/file/u/1/d/1Z8IdLD2LEMLRrJCGcbOvIZe1nqHe2Jkh/view?usp=drivesdk">
+   Download Resume
+  </a>
+ </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+ <h2 class="heading">Extracurricular <span>Activities</span></h2>
+ <div class="grid">
+
+  <div class="card activity-card">
+   <div class="emoji">🎤</div>
+   <h3>English Language Club Member</h3>
+   <p>Improved communication and public speaking skills through club activities.</p>
+  </div>
+
+  <div class="card activity-card">
+   <div class="emoji">🏅</div>
+   <h3>Sports Enthusiast</h3>
+   <p>Actively involved in sports to build fitness, discipline, and teamwork.</p>
+  </div>
+
+  <div class="card activity-card">
+   <div class="emoji">🤝</div>
+   <h3>Volunteer - Abhigyaan</h3>
+   <p>Contributed to organizing Achievers Day and supporting student initiatives.</p>
+  </div>
+
+  <div class="card activity-card">
+   <div class="emoji">📸</div>
+   <h3>Shutterbugs Club Member</h3>
+   <p>Capturing stories through the lens and fostering creativity in photography.</p>
+  </div>
+
+  <div class="card activity-card">
+   <div class="emoji">💡</div>
+   <h3>Innovation</h3>
+   <p>Engaged in creative exploration and collaborative idea-driven activities.</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+ <h2 class="heading">My <span>Certifications</span></h2>
+ <div class="grid">
+
+  <div class="card cert-card">
+   <div class="emoji">🏆</div>
+   <h3>SAP Certified - Back-End Developer - ABAP Cloud</h3>
+   <p>SAP ABAP Cloud development, backend programming , and application development fundamentals.</p>
+   <a href="https://www.credly.com/badges/2520f111-5aee-4082-8e09-009935803915" target="_blank">View Certificate →</a>
+  </div>
+
+  <div class="card cert-card">
+   <div class="emoji">📜</div>
+   <h3>Java Programming Fundamentals - 2025</h3>
+   <p>Core Java concepts, objects-oriented programming, data types, control statements, and exception handling.</p>
+   <a href="https://drive.google.com/file/d/1qyCNKJr4yYKJOUv8DPQAQiXoAKgBTspN/view?usp=drivesdk" target="_blank">View Certificate →</a>
+  </div>
+
+  <!--<div class="card cert-card">
+   <div class="emoji">☁️</div>
+   <h3>Salesforce Agentforce Global Certificate</h3>
+   <p>Salesforce automation and intelligent business solutions.</p>
+   <a href="https://trailhead.salesforce.com/" target="_blank">View Certificate →</a>
+  </div>
+
+  <div class="card cert-card">
+   <div class="emoji">💻</div>
+   <h3>National Level Java Full Stack Training</h3>
+   <p>Java full-stack development with frontend and backend skills.</p>
+   <a href="#certifications">Certificate information →</a>
+  </div>
+
+  <div class="card cert-card">
+   <div class="emoji">🚀</div>
+   <h3>Salesforce Developer with AgentBlazer</h3>
+   <p>Excelled in 8-week Salesforce internship program.</p>
+   <a href="https://trailhead.salesforce.com/" target="_blank">View Certificate →</a>
+  </div>
+
+  <div class="card cert-card">
+   <div class="emoji">🎓</div>
+   <h3>Smart Internz Program Completion</h3>
+   <p>Successfully completed the APSCHE short-term virtual internship.</p>
+   <a href="https://smartinternz.com/" target="_blank">View Program →</a>
+  </div>-->
+
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+ <h2 class="heading">Contact <span>Me</span></h2>
+ <form class="contact-form" id="contactForm">
+  <input type="text" id="name" placeholder="Your Name" required>
+  <input type="email" id="email" placeholder="Your Email" required>
+  <textarea id="message" placeholder="Your Message" required></textarea>
+  <button class="btn" type="submit">Send Message</button>
+ </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="logo">RV.</div>
+ <p>
+ A passionate Computer Science and Engineering professional
+ dedicated to creating exceptional digital experiences through
+ innovative technology solutions.
+ </p>
+
+ <h3>Quick Links</h3>
+ <div class="footer-links">
+  <a href="#home">Home</a>
+  <a href="#about">About Me</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+  <a href="#projects">Projects</a>
+  <a href="#resume">Resume</a>
+  <a href="#contact">Contact</a>
+ </div>
+
+ <h3>Get in Touch</h3>
+ <p>Email: varshitharachamalla66@gmail.com</p>
+ <p>LinkedIn:
+  <a href="https://www.linkedin.com/in/varshitha-rachamalla-2938562bb" style="color:#8b7cff">
+   varshitha-rachamalla-2938562bb
+  </a>
+ </p>
+ <p>Location: Anantapur, AP</p>
+ <p>© 2026 Rachamalla Varshitha. All Rights Reserved.</p>
+</footer>
+
+<button class="top" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
+
+<script>
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("active");
+ });
+});
+
+window.addEventListener("scroll",()=>{
+ document.getElementById("topBtn").style.display =
+ window.scrollY>300 ? "block":"none";
+});
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("name").value;
+ const email=document.getElementById("email").value;
+ const message=document.getElementById("message").value;
+
+ window.location.href=
+ "mailto:nivedithakummetha@gmail.com"+
+ "?subject="+encodeURIComponent("Portfolio Contact from "+name)+
+ "&body="+encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\n"+message);
+});
+</script>
+
+</body>
+</html>
